@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGAL AI UZ</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1220;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111c30;padding:22px 16px;
+ border-bottom:1px solid #263650;
+}
+header h1{margin:0;color:#55a5ff;font-size:25px}
+header p{color:#aab8cc;margin-bottom:0}
+main{max-width:700px;margin:auto;padding:20px 15px}
+.notice{
+ background:#172942;padding:14px;
+ border-radius:12px;color:#c4d6ed;
+ font-size:13px;margin-bottom:20px;
+}
+h2{font-size:21px}
+.categories{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin:15px 0 25px;
+}
+.categories button{
+ background:#172942;color:white;
+ border:1px solid #304767;
+ padding:15px 8px;border-radius:12px;
+ font-size:15px;
+}
+.categories button:active{background:#2468b5}
+#chat{
+ min-height:180px;max-height:400px;
+ overflow-y:auto;background:#111c30;
+ border-radius:14px;padding:15px;
+}
+.msg{padding:12px;margin:8px 0;border-radius:12px;line-height:1.5}
+.user{background:#245b99;margin-left:25px}
+.bot{background:#243249;margin-right:15px}
+.inputbox{display:flex;gap:8px;margin-top:12px}
+input{
+ flex:1;min-width:0;padding:15px;
+ border-radius:12px;border:1px solid #40516b;
+ background:#172942;color:white;font-size:16px;
+}
+#send{
+ background:#2679d9;color:white;
+ border:0;border-radius:12px;padding:0 20px;
+ font-size:16px;
+}
+footer{
+ color:#8292a9;text-align:center;
+ font-size:12px;padding:25px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>⚖️ LEGAL AI UZ</h1>
+<p>O‘zbekiston qonунчилиги бўйича ҳуқуқий ёрдамчи</p>
+</header>
+<main>
+<div class="notice">
+<b>DEMO VERSION</b><br>
+Бу дастлабки прототип. Ҳуқуқий жавобларни расмий манбалар орқали текширинг.
+</div>
+
+<h2>Қайси соҳада ёрдам керак?</h2>
+<div class="categories">
+<button onclick="choose('Фуқаролик ҳуқуқи')">⚖️ Фуқаролик ҳуқуқи</button>
+<button onclick="choose('Меҳнат ҳуқуқи')">💼 Меҳнат ҳуқуқи</button>
+<button onclick="choose('Жиноят ҳуқуқи')">🏛️ Жиноят ҳуқуқи</button>
+<button onclick="choose('Оила ҳуқуқи')">👨‍👩‍👧 Оила ҳуқуқи</button>
+</div>
+
+<h2>Ҳуқуқий саволингизни ёзинг</h2>
+<div id="chat">
+<div class="msg bot">
+Ассалому алайкум! Мен LEGAL AI UZ прототипиман. Сизга қайси ҳуқуқий масалада ёрдам бера оламан?
+</div>
+</div>
+
+<div class="inputbox">
+<input id="question" placeholder="Саволингизни ёзинг...">
+<button id="send" onclick="sendMessage()">Юбориш</button>
+</div>
+</main>
+<footer>
+LEGAL AI UZ © 2026
+</footer>
+
+<script>
+function choose(topic){
+ document.getElementById('question').value=topic+' бўйича саволим бор: ';
+ document.getElementById('question').focus();
+}
+function sendMessage(){
+ const input=document.getElementById('question');
+ const question=input.value.trim();
+ if(!question)return;
+
+ const chat=document.getElementById('chat');
+ chat.innerHTML+=`<div class="msg user"></div>`;
+ chat.lastElementChild.textContent=question;
+
+ chat.innerHTML+=`<div class="msg bot"></div>`;
+ chat.lastElementChild.textContent=
+ "Саволингиз қабул қилинди. Ҳозирги версия тест режимида ишлайди ва Ўзбекистон қонун ҳужжатлари базасига уланмаган. Аниқ ҳуқуқий жавоб олиш учун LexUZ расмий қонунчилик базасидан тегишли ҳужжатни текширинг: https://lex.uz. Кейинги версияда сунъий интеллектни улаймиз.";
+
+ input.value='';
+ chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('question').addEventListener('keydown',function(e){
+ if(e.key==='Enter')sendMessage();
+});
+</script>
+</body>
+</html>
